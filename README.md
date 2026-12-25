@@ -6,6 +6,17 @@ Le projet transforme des fichiers CSV déposés dans S3 en fiches consultables d
 
 [Lire la fonction Lambda](lambda/index.mjs) · [Consulter le schéma métier](src/api/data-act/content-types/data-act/schema.json)
 
+## Du fichier à la fiche métier
+
+```mermaid
+flowchart TD
+    A["Fichiers CSV dans S3"] --> B["Lecture par AWS Lambda"]
+    B --> C{"Ligne valide avec titre ?"}
+    C -->|Oui| D["Créer ou actualiser la fiche"]
+    C -->|Non| E["Consigner la ligne dans import-errors"]
+    D --> F["Réconcilier les titres avec Strapi"]
+```
+
 ## Cycle d’import
 
 | Étape | Décision |
@@ -23,7 +34,7 @@ Le client S3 utilise les identifiants fournis au SDK par son environnement. La L
 
 ## Développement Strapi
 
-Strapi comes with a full featured [Command Line Interface](https://docs.strapi.io/dev-docs/cli) (CLI) which lets you scaffold and manage your project in seconds.
+Depuis la racine du dépôt, installer les dépendances puis démarrer le serveur de développement.
 
 ```bash
 npm install
